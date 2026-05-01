@@ -1,0 +1,15 @@
+.\.venv\Scripts\Activate.ps1
+
+1) Implement the standard black scholes formula. This is needed to verify 
+future, complex equations. This is the analytical baseline.
+
+2) Newton-Raphson algorithm to reverse engineer the market price
+
+3) Discrete implied volatilities across different strike prices and expiries will be taken and used to construct a continuous 3d surface with cubic splines
+
+4) The PDE Engine: Finite difference grid will be used to represent the black scholes partial differential equation. This grid will be solved backwards in time using LU Decomposition (Thomas algorithm specifically)
+
+5) Differentiation: Once the price grid is obtained, finite difference approximations will be used to calculate derivatives like beta and gamma.
+
+1-- Black Scholes
+https://www.freecodecamp.org/news/how-the-black-scholes-equation-works-python-examples/
