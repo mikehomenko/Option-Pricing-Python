@@ -1,5 +1,8 @@
 .\.venv\Scripts\Activate.ps1
 
+From now on, after you finish a module (like black_scholes.py), 
+you run git add ., git commit -m "Added BS pricing logic", and git push. This creates your audit trail.
+
 1) Implement the standard black scholes formula. This is needed to verify 
 future, complex equations. This is the analytical baseline.
 
@@ -13,3 +16,16 @@ future, complex equations. This is the analytical baseline.
 
 1-- Black Scholes
 https://www.freecodecamp.org/news/how-the-black-scholes-equation-works-python-examples/
+
+2-- For the video (# is the number of the particular criterion stated in the material):
+
+Implemented both Bisection and Newton-Raphson. While Newton-Raphson converges quadratically and is much faster, it requires the derivative (Vega). 
+Bisection is more robust because it only requires the function to change signs.
+
+Convergence Rate (#2): "Newton-Raphson exhibits quadratic convergence, meaning the number of correct digits roughly doubles each iteration. 
+Bisection has linear convergence, which is significantly slower."
+
+Robustness (#2): "However, Bisection is more robust. It only requires that the root is bracketed between low and high. Newton-Raphson can fail if our initial guess is poor or if the derivative (Vega) becomes too small, leading to numerical instability."
+
+Error Handling (#10): "In the Newton-Raphson implementation, I included a check for v < 1e-8. This prevents a 'division by zero' error when the option is deep out-of-the-money, 
+ensuring the program doesn't crash."

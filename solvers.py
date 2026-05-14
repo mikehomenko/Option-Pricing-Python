@@ -20,17 +20,13 @@ def implied_volatility(target_price, S, K, T, r, max_iter=100, tol=1e-6):
     sigma = 0.20 
     
     for i in range(max_iter):
-        # Calculate theoretical price with current sigma guess
-        # Assuming bs_call is your function from the previous step
         price = black_scholes_price(S, K, T, r, sigma) 
         
-        # Calculate the error (Objective Function)
         diff = price - target_price
         
-        # If the error is smaller than our tolerance, we found the root
         if abs(diff) < tol:
             print(f"Converged in {i} iterations.")
-            return sigma
+            return sigma, i #added i return for comparison
             
         # Calculate the derivative (Vega)
         v = bs_vega(S, K, T, r, sigma)
@@ -46,6 +42,25 @@ def implied_volatility(target_price, S, K, T, r, max_iter=100, tol=1e-6):
     print("Algorithm failed to converge within max iterations.")
     return np.nan
 
+#Bisection for root finding comparison
+
+def iv_bisection(target_price, S, K, T, r, low=1e-6, high=2.0, tol=1e-6, max_iter=100):
+    """Criterion #2: Bisection Method for Root Finding."""
+    for i in range(max_iter):
+        mid = (low + high) / 2
+        price = black_scholes_price(S, K, T, r, mid)
+        diff = price - target_price
+        
+        if abs(diff) < tol:
+            return mid, i  # Return result AND iteration count
+        
+        if diff > 0:
+            high = mid
+        else:
+            low = mid
+            
+    return mid, max_iter
+
 # --- Execution ---
 # Let's say the market is pricing this option at 12.50
 market_price = 12.50
@@ -54,5 +69,6 @@ K = 100.0
 T = 1.0
 r = 0.05
 
+iv_value, iters = implied_volatility(market_price, S, K, T, r)
 iv = implied_volatility(market_price, S, K, T, r)
-print(f"Calculated Implied Volatility: {iv:.4f} (or {iv*100:.2f}%)")
+print(f"Calculated Implied Volatility: {iv_value:.4f} (or {iv*100:.2f}%)")
