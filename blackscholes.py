@@ -28,7 +28,7 @@ def black_scholes_price(S, K, T, r, sigma, option_type='call'):
     return price
 
 # --- Execution and Visualization ---
-
+ 
 # Define static parameters
 strike_price = 100.0
 time_to_maturity = 1.0  # 1 year
